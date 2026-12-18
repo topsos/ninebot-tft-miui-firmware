@@ -1,0 +1,141 @@
+{
+  "file": "MiOS-v1.5.0-Xiaoha-Menu-TFT-2.5.15-RC3-UNVERIFIED.bin",
+  "sha256": "3c7603bd24a8188448509a9fc06c4b910ef9a878cb13d0f560646b5952f90780",
+  "ota": {
+    "package": "3c7603bd24a8188448509a9fc06c4b910ef9a878cb13d0f560646b5952f90780",
+    "program": "1b2203e51329eb71933debba304f38e0699cba6ea34521ab96d446ad46a9461e",
+    "storage": "14b2754631e959ca6b637d4c3723cc9bbec7f9c1a87056ba244ec1e5819d4f2f",
+    "profile": "f666ce16da7a9ff8454586f3302ba956887cc7897daf9ca0757682277c1a1791",
+    "ktm": "de5bf4ad90fb6c656d62e5077027c0d66138dc281a2187200bc4c33e960a2e05",
+    "tyres": "010f6e353029989d1d117e94e452f9faa0b3da0adfaa50773c7aa6966ac1aad2",
+    "battery": 34,
+    "full": 90,
+    "AUnchanged": true,
+    "BIdentical": true,
+    "runningB": {
+      "hash": "ab6ec9d69c838094d904201060d7e76bc7d37d8056a2dd3a393517aed9d552d6",
+      "matchesA": false,
+      "matchesB": true
+    },
+    "chain": [
+      [
+        "0",
+        "ap",
+        "original"
+      ],
+      [
+        "1",
+        "ota",
+        "original"
+      ],
+      [
+        "2",
+        "ap",
+        "installed-candidate"
+      ]
+    ],
+    "packets": 32706,
+    "bytes": 4186312,
+    "parts": {
+      "nuttx_ota.bin": {
+        "bytes": 507468,
+        "partition": "f56011a2f9e49fe3513142dfa3c001cfe044ffdbe1f6b6e288ef7eb1b23e8b1f",
+        "package": "bed9a994480cf353e09fb76532da9bbdfa50305f5dffb5b9d9efa8a3ce75f831",
+        "installed": "bed9a994480cf353e09fb76532da9bbdfa50305f5dffb5b9d9efa8a3ce75f831"
+      },
+      "nuttx_ap.bin": {
+        "bytes": 2426996,
+        "partition": "823c4965052621e4d8215a6052ec39afe14f1f14994cc70d0846b7bbe8a163de",
+        "package": "5d2aec004cee1fc471502f47546e3ab25b91f56d99b6ac91fe2724428d96c1c6",
+        "installed": "ffb53df764c190e4b6e4ed36ecd22d321f8478df23618b4efc04f03a431b5a3c"
+      },
+      "nuttx_a7.bin": {
+        "bytes": 197092,
+        "partition": "2a79ff0d9452f6310b2384af30317472d5dc1ad1390581a3cb04477953ee892a",
+        "package": "bb43d813c36e37d54541529eae5c1e5b031814e6be6cc369c702d7990d971b97",
+        "installed": "bb43d813c36e37d54541529eae5c1e5b031814e6be6cc369c702d7990d971b97"
+      },
+      "nuttx_a7_psram_xip.bin": {
+        "bytes": 4698116,
+        "partition": "6abbf3c74c093fabd577ed30e78d34970d0e2d569b5941118c3021eb97f60c26",
+        "package": "ef79b17daa7b5e26335440cd15f0bf429cddd4c7c60475d543ab5f7bd67f0289",
+        "installed": "ef79b17daa7b5e26335440cd15f0bf429cddd4c7c60475d543ab5f7bd67f0289"
+      }
+    },
+    "zipSHA": "3d1de3db215d508d4d6c6a59a2e2474a1dc2cf637cd54b591ca4b78ad815b7b0",
+    "wall": 68075,
+    "bootEmulator": "a715ea6f037d3d40160e4d20b1af826b13196f30e32698b563b5c94befbe08fb"
+  },
+  "bootMilliseconds": [
+    4560,
+    4520,
+    4558,
+    4303,
+    4308,
+    5143
+  ],
+  "apk": {
+    "15": {
+      "apk": "b0e83898b211531f03b5e399426cff5d56fa91c1fbebff5729801da1d9e1995c",
+      "candidate": "3c7603bd24a8188448509a9fc06c4b910ef9a878cb13d0f560646b5952f90780",
+      "app": "package: name='com.mios.flasher' versionCode='77' versionName='1.5.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+      "signature": "c9be1413b2bdb446bcf724ea45d4e208c19bd1750aa1f62fdacd87ce548a42e8",
+      "ui": true,
+      "readback": true,
+      "accepted": 3,
+      "rejected": 5
+    },
+    "12": {
+      "apk": "742f1c227f97487736289e9cbf12e956fb21342ff72e508e5215ef76c8a02043",
+      "candidate": "3c7603bd24a8188448509a9fc06c4b910ef9a878cb13d0f560646b5952f90780",
+      "app": "package: name='com.mios.flasher' versionCode='73' versionName='1.2' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+      "signature": "c9be1413b2bdb446bcf724ea45d4e208c19bd1750aa1f62fdacd87ce548a42e8",
+      "ui": true,
+      "readback": true,
+      "accepted": 3,
+      "rejected": 5
+    }
+  },
+  "post": {
+    "mode": "ktm",
+    "theme": "ktm_track_big",
+    "run": "1797578546884-2696",
+    "loaded": "de5bf4ad90fb6c656d62e5077027c0d66138dc281a2187200bc4c33e960a2e05",
+    "wheelPacketsChecked": 52,
+    "readings": [
+      [
+        34,
+        31
+      ],
+      [
+        33,
+        30
+      ],
+      [
+        32,
+        29
+      ],
+      [
+        32,
+        29
+      ]
+    ],
+    "source": [
+      82,
+      65
+    ],
+    "screens": 10,
+    "menu": {
+      "run": "1797578613564-28000",
+      "confirmed": true,
+      "full": 91,
+      "display": [
+        34,
+        31
+      ]
+    },
+    "program": "1b2203e51329eb71933debba304f38e0699cba6ea34521ab96d446ad46a9461e",
+    "storage": "14b2754631e959ca6b637d4c3723cc9bbec7f9c1a87056ba244ec1e5819d4f2f",
+    "lab": "lab31"
+  }
+}
