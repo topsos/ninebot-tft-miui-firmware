@@ -1,30 +1,32 @@
 # 小哈电量与续航 · 九号 TFT 2.5.15
 
-**MiOS 1.5.0 · 小哈 RC2**　仪表通过蓝牙广播读取已绑定的小哈电池电量，按你设置的满电续航估算剩余里程。内置仪表和支持标准电量、续航字段的外部 NTM 主题都能显示，骑行时无需手机转发。
+**MiOS 1.5.0 · 小哈 RC3**　仪表通过蓝牙广播读取已绑定的小哈电池电量，按你设置的满电续航估算剩余里程。内置仪表和支持标准电量、续航字段的外部 NTM 主题都能显示，骑行时无需手机转发。
 
-**[下载小哈 RC2 固件（.bin · 3.99 MiB）](https://raw.githubusercontent.com/topsos/ninebot-tft-miui-firmware/6e8802564f4352822de0169dd2564937baabe92f/firmware/xiaoha/1.5.0-rc2/MiOS-v1.5.0-Xiaoha-NTM-TFT-2.5.15-RC2-UNVERIFIED.bin)**　·　[安卓刷写工具 v1.5.0](https://raw.githubusercontent.com/topsos/ninebot-tft-miui-firmware/6e8802564f4352822de0169dd2564937baabe92f/apk/miosflasher.apk)　·　[SHA-256](firmware/xiaoha/1.5.0-rc2/MiOS-v1.5.0-Xiaoha-NTM-TFT-2.5.15-RC2-UNVERIFIED.bin.sha256)　·　[源码与验证报告](firmware/xiaoha/1.5.0-rc2/)
+**[下载小哈 RC3 固件（.bin · 3.99 MiB）](https://raw.githubusercontent.com/topsos/ninebot-tft-miui-firmware/7d3b2c9f8079ac67a001dd7ba1e7657657410688/firmware/xiaoha/1.5.0-rc3/MiOS-v1.5.0-Xiaoha-Menu-TFT-2.5.15-RC3-UNVERIFIED.bin)**　·　[安卓刷写工具 v1.5.0](https://raw.githubusercontent.com/topsos/ninebot-tft-miui-firmware/7d3b2c9f8079ac67a001dd7ba1e7657657410688/apk/miosflasher.apk)　·　[SHA-256](firmware/xiaoha/1.5.0-rc3/MiOS-v1.5.0-Xiaoha-Menu-TFT-2.5.15-RC3-UNVERIFIED.bin.sha256)　·　[源码与验证报告](firmware/xiaoha/1.5.0-rc3/)
 
 > [!WARNING]
-> **RC2 是社区候选固件，尚未实车验收。** 已通过 QEMU 模拟升级、6 次冷启动和 APK 离线导入测试。下载的是完整四分区升级包，适配目标为 TFT 2.5.15。与上游 1.5 相比，AP 和 PSRAM/XIP 均有改动。
+> **RC3 是社区候选固件，尚未实车验收。** 已通过 QEMU 模拟升级、6 次冷启动和 APK 离线导入测试。下载的是完整四分区升级包，适配目标为 TFT 2.5.15。与上游 1.5 相比，AP 和 PSRAM/XIP 均有改动。
+
+RC3 增加 A7 通信重试，外部主题也能进入电池设置。长时间停放后重新开机的广播接收效果仍需实车验证。与 [RC2 旧版](firmware/xiaoha/1.5.0-rc2/) 相比，仅 PSRAM/XIP 分区改变。
 
 ## 仪表效果
 
 | 内置仪表 · 驻车 | 外部主题 · KTM 赛道 |
 | :---: | :---: |
-| [![内置仪表的顶栏和右侧均显示小哈电量 32% 和续航 29 公里](images/xiaoha-rc2/dashboard.png)](images/xiaoha-rc2/dashboard.png) | [![KTM 主题显示小哈电量 32%，底栏显示续航 29 公里](images/xiaoha-rc2/ktm.png)](images/xiaoha-rc2/ktm.png) |
+| [![内置仪表的顶栏和右侧均显示小哈电量 32% 和续航 29 公里](images/xiaoha-rc2/dashboard.png)](images/xiaoha-rc2/dashboard.png) | [![KTM 主题显示小哈电量 32%，底栏显示续航 29 公里](images/xiaoha-rc3/ktm.png)](images/xiaoha-rc3/ktm.png) |
 
-以上为 QEMU 实际截图，点击可查看原图。满电续航设为 90 公里，电量 32% 时，仪表将 28.8 公里四舍五入显示为 **29 公里**。[KTM 主题](themes/ktm_track_big/) 需单独安装，RC2 不会自动安装或切换主题。
+内置仪表及绑定确认沿用 RC2 截图，KTM 和诊断页来自 RC3 升级后回读盘。以上为 QEMU 实际截图，点击可查看原图。满电续航设为 90 公里，电量 32% 时，仪表将 28.8 公里四舍五入显示为 **29 公里**。[KTM 主题](themes/ktm_track_big/) 需单独安装，RC3 不会自动安装或切换主题。
 
 ## 使用说明
 
-1. **导入候选固件**　在安卓工具中点「选择本地固件」，选上方下载的 `MiOS-v1.5.0-Xiaoha-NTM-TFT-2.5.15-RC2-UNVERIFIED.bin`。核对文件名和 SHA-256。工具内置的上游固件不含小哈功能。
-2. **选择电池**　在已运行 RC2 的仪表上，切到内置主题，进入「设置 → 电池设置」，按确认。用滚轮选中自己的 HB 或 HBB 电池，核对 10 位编号，再按确认完成绑定。发现设备后不会自动绑定。
+1. **导入候选固件**　在安卓工具中点「选择本地固件」，选上方下载的 `MiOS-v1.5.0-Xiaoha-Menu-TFT-2.5.15-RC3-UNVERIFIED.bin`。核对文件名和 SHA-256。工具内置的上游固件不含小哈功能。
+2. **选择电池**　选中「设置」并按确认，在公共设置页选择第五项「电池设置」。外部主题预览可能仍只有四项。用滚轮选中自己的 HB 或 HBB 电池，核对 10 位编号，再按确认完成绑定。发现设备后不会自动绑定。
 3. **设置满电续航**　选「100% 续航」，按确认后用滚轮每次调整 1 公里，左右键每次调整 10 公里。可设 1～300 公里，按确认保存，按返回取消。
 4. **检查显示**　看到「接收中」后返回仪表，或切换到已安装的 NTM 主题。换电时直接选新编号并确认「切换绑定电池」。选择「解除绑定」并确认后，仪表恢复原车读数。
 
 | 核对编号后确认绑定 | 查看接收状态与蓝牙诊断 |
 | :---: | :---: |
-| [![绑定电池确认页，示例使用模拟编号](images/xiaoha-rc2/bind.png)](images/xiaoha-rc2/bind.png) | [![电池设置中的接收状态、满电续航、重新发现设备和蓝牙诊断](images/xiaoha-rc2/diagnostics.png)](images/xiaoha-rc2/diagnostics.png) |
+| [![绑定电池确认页，示例使用模拟编号](images/xiaoha-rc2/bind.png)](images/xiaoha-rc2/bind.png) | [![电池设置中的接收状态、满电续航、重新发现设备和蓝牙诊断](images/xiaoha-rc3/diagnostics.png)](images/xiaoha-rc3/diagnostics.png) |
 
 ### 电量不更新或搜不到电池怎么办？
 
