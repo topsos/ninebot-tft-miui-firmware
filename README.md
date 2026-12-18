@@ -1,4 +1,39 @@
-# 九号 TFT 2.5.15「米系」仪表主题固件
+# 小哈电量与续航 · 九号 TFT 2.5.15
+
+**MiOS 1.5.0 · 小哈 RC2**　仪表通过蓝牙广播读取已绑定的小哈电池电量，按你设置的满电续航估算剩余里程。内置仪表和支持标准电量、续航字段的外部 NTM 主题都能显示，骑行时无需手机转发。
+
+**[下载小哈 RC2 固件（.bin · 3.99 MiB）](https://raw.githubusercontent.com/topsos/ninebot-tft-miui-firmware/6e8802564f4352822de0169dd2564937baabe92f/firmware/xiaoha/1.5.0-rc2/MiOS-v1.5.0-Xiaoha-NTM-TFT-2.5.15-RC2-UNVERIFIED.bin)**　·　[安卓刷写工具 v1.5.0](https://raw.githubusercontent.com/topsos/ninebot-tft-miui-firmware/6e8802564f4352822de0169dd2564937baabe92f/apk/miosflasher.apk)　·　[SHA-256](firmware/xiaoha/1.5.0-rc2/MiOS-v1.5.0-Xiaoha-NTM-TFT-2.5.15-RC2-UNVERIFIED.bin.sha256)　·　[源码与验证报告](firmware/xiaoha/1.5.0-rc2/)
+
+> [!WARNING]
+> **RC2 是社区候选固件，尚未实车验收。** 已通过 QEMU 模拟升级、6 次冷启动和 APK 离线导入测试。下载的是完整四分区升级包，适配目标为 TFT 2.5.15。与上游 1.5 相比，AP 和 PSRAM/XIP 均有改动。
+
+## 仪表效果
+
+| 内置仪表 · 驻车 | 外部主题 · KTM 赛道 |
+| :---: | :---: |
+| [![内置仪表的顶栏和右侧均显示小哈电量 32% 和续航 29 公里](images/xiaoha-rc2/dashboard.png)](images/xiaoha-rc2/dashboard.png) | [![KTM 主题显示小哈电量 32%，底栏显示续航 29 公里](images/xiaoha-rc2/ktm.png)](images/xiaoha-rc2/ktm.png) |
+
+以上为 QEMU 实际截图，点击可查看原图。满电续航设为 90 公里，电量 32% 时，仪表将 28.8 公里四舍五入显示为 **29 公里**。[KTM 主题](themes/ktm_track_big/) 需单独安装，RC2 不会自动安装或切换主题。
+
+## 使用说明
+
+1. **导入候选固件**　在安卓工具中点「选择本地固件」，选上方下载的 `MiOS-v1.5.0-Xiaoha-NTM-TFT-2.5.15-RC2-UNVERIFIED.bin`。核对文件名和 SHA-256。工具内置的上游固件不含小哈功能。
+2. **选择电池**　在已运行 RC2 的仪表上，切到内置主题，进入「设置 → 电池设置」，按确认。用滚轮选中自己的 HB 或 HBB 电池，核对 10 位编号，再按确认完成绑定。发现设备后不会自动绑定。
+3. **设置满电续航**　选「100% 续航」，按确认后用滚轮每次调整 1 公里，左右键每次调整 10 公里。可设 1～300 公里，按确认保存，按返回取消。
+4. **检查显示**　看到「接收中」后返回仪表，或切换到已安装的 NTM 主题。换电时直接选新编号并确认「切换绑定电池」。选择「解除绑定」并确认后，仪表恢复原车读数。
+
+| 核对编号后确认绑定 | 查看接收状态与蓝牙诊断 |
+| :---: | :---: |
+| [![绑定电池确认页，示例使用模拟编号](images/xiaoha-rc2/bind.png)](images/xiaoha-rc2/bind.png) | [![电池设置中的接收状态、满电续航、重新发现设备和蓝牙诊断](images/xiaoha-rc2/diagnostics.png)](images/xiaoha-rc2/diagnostics.png) |
+
+### 电量不更新或搜不到电池怎么办？
+
+- **电量不变**　开机尚未收到新广播，或连续 30 秒未收到已绑定电池的有效广播时，仪表保留上次读数。进入「电池设置」查看「接收中」或「等待广播」。等待期间，电量和续航可能已经过时。
+- **列表为空**　选择「重新发现设备」并按确认，无需先解绑。查看右下角「蓝牙诊断」的广播和识别计数。出现「M33 已确认」只表示重搜请求已被接收，收到对应电池的有效广播后才会显示「接收中」。
+
+---
+
+## 九号 TFT 2.5.15「米系」仪表主题固件
 
 > **Ninebot TFT 2.5.15 · MIUI-Style Dashboard Theme Firmware**
 >
@@ -8,11 +43,7 @@
 
 ---
 
-## 本仓库扩展 · 小哈电量 RC2
-
-[MiOS 1.5.0 小哈候选、源码与验证记录](firmware/xiaoha/1.5.0-rc2/) 支持内置仪表及外部 NTM 主题共享电量和续航。保留上游固件及 APK，候选包不内置 KTM。**目前仅完成本地仿真与离线导入验证，尚未实车验收。**
-
-## 📌 置顶：开源 NTM 动态主题制作工具
+## 开源 NTM 动态主题制作工具
 
 > **工具仓库**：**[shaun071212-cell/MiOS-NTM-Theme-Design](https://github.com/shaun071212-cell/MiOS-NTM-Theme-Design)**（含网页原型模板、`ntm_sdk.py` 打包器与 `ntm_preview.py` 离线预览对拍工具）
 
