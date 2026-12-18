@@ -8,6 +8,10 @@
 
 ---
 
+## 本仓库扩展 · 小哈电量 RC2
+
+[MiOS 1.5.0 小哈候选、源码与验证记录](firmware/xiaoha/1.5.0-rc2/) 支持内置仪表及外部 NTM 主题共享电量和续航。保留上游固件及 APK，候选包不内置 KTM。**目前仅完成本地仿真与离线导入验证，尚未实车验收。**
+
 ## 📌 置顶：开源 NTM 动态主题制作工具
 
 > **工具仓库**：**[shaun071212-cell/MiOS-NTM-Theme-Design](https://github.com/shaun071212-cell/MiOS-NTM-Theme-Design)**（含网页原型模板、`ntm_sdk.py` 打包器与 `ntm_preview.py` 离线预览对拍工具）
